@@ -51,17 +51,17 @@ python ~/.codex/skills/.system/plugin-creator/scripts/validate_plugin.py \
   dist/codex-marketplace/plugins/frontend-design-premium
 ```
 
-The generated review archive is written to `dist/frontend-design-premium-codex-1.4.1.zip`.
+The generated review archive is written to `dist/frontend-design-premium-codex-1.4.2.zip`.
 It bundles the tested upstream `frontend-design` snapshot and verifies its recorded digest during every build. See [`packaging/codex/README.md`](packaging/codex/README.md) for local marketplace testing.
 
 #### Claude Code
 
-This repository is also a public Claude Code marketplace named `tryhand`.
+This repository is also a public Claude Code marketplace named `vigentix`.
 Install the self-contained plugin directly from GitHub:
 
 ```bash
 claude plugin marketplace add Vigentix/frontend-design-ultra
-claude plugin install frontend-design-premium@tryhand
+claude plugin install frontend-design-premium@vigentix
 ```
 
 The Claude package bundles the same compatibility-tested upstream
@@ -90,7 +90,7 @@ python scripts/build_cursor_plugin.py
 python scripts/validate_skill.py
 ```
 
-The build writes `dist/frontend-design-premium-cursor-1.4.1.zip` and
+The build writes `dist/frontend-design-premium-cursor-1.4.2.zip` and
 `dist/SHA256SUMS.cursor`. See
 [`packaging/cursor/README.md`](packaging/cursor/README.md) for local Cursor
 testing and Marketplace submission details.
@@ -142,7 +142,7 @@ Restart the harness if it does not support live skill discovery.
 
 | Command | What it does |
 |---------|-------------|
-| `python scripts/install.py --version` | Print skill version (`v1.4.1`) |
+| `python scripts/install.py --version` | Print skill version (`v1.4.2`) |
 | `python scripts/install.py --check` | Compare source version against each installed target |
 | `python scripts/install.py --list-targets` | Show install status per harness (link type + version) |
 | `python scripts/install.py --target agents` | Install to `.agents/skills/` (default) |

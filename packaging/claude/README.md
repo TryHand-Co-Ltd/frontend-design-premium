@@ -1,6 +1,6 @@
 # Claude Code plugin package
 
-This repository is a public Claude Code marketplace named `tryhand`.
+This repository is a public Claude Code marketplace named `vigentix`.
 The published plugin is self-contained and bundles the compatibility-tested
 `frontend-design` skill alongside `frontend-design-premium`.
 
@@ -16,7 +16,7 @@ Validate and test locally:
 claude plugin validate --strict .
 claude plugin validate --strict packaging/claude/plugins/frontend-design-premium
 claude plugin marketplace add .
-claude plugin install frontend-design-premium@tryhand
+claude plugin install frontend-design-premium@vigentix
 ```
 
 The build also writes `dist/frontend-design-premium-claude-<version>.zip` and
@@ -28,5 +28,5 @@ Install from GitHub:
 
 ```bash
 claude plugin marketplace add Vigentix/frontend-design-ultra
-claude plugin install frontend-design-premium@tryhand
+claude plugin install frontend-design-premium@vigentix
 ```

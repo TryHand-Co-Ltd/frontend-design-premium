@@ -4,6 +4,14 @@ All notable changes to this skill are documented here.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](VERSIONING.md).
 
+## 1.4.2 - 2026-12-05
+
+### Changed
+
+- Updated publisher information, legal pages, and support links for Vigentix.
+- Claude Code and Cursor marketplaces now use the `vigentix` name. The local
+  Codex preview uses `vigentix-preview`. Plugin and skill identifiers are unchanged.
+
 ## 1.4.1 - 2026-08-20
 
 ### Added
