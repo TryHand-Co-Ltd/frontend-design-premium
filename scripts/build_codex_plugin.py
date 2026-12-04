@@ -96,8 +96,8 @@ def main() -> int:
     copy_file(ROOT / "LICENSE", PLUGIN_OUT / "LICENSE")
 
     marketplace = {
-        "name": "tryhand-preview",
-        "interface": {"displayName": "TryHand Preview"},
+        "name": "vigentix-preview",
+        "interface": {"displayName": "Vigentix Preview"},
         "plugins": [
             {
                 "name": "frontend-design-premium",
