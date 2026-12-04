@@ -27,6 +27,6 @@ that resolves a separately installed upstream skill, see the repository
 Install from GitHub:
 
 ```bash
-claude plugin marketplace add TryHand-Co-Ltd/frontend-design-premium
+claude plugin marketplace add Vigentix/frontend-design-ultra
 claude plugin install frontend-design-premium@tryhand
 ```

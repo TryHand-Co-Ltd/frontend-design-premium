@@ -6,8 +6,8 @@
     "name": "TryHand Co., Ltd",
     "url": "https://github.com/TryHand-Co-Ltd"
   },
-  "homepage": "https://github.com/TryHand-Co-Ltd/frontend-design-premium",
-  "repository": "https://github.com/TryHand-Co-Ltd/frontend-design-premium",
+  "homepage": "https://github.com/Vigentix/frontend-design-ultra",
+  "repository": "https://github.com/Vigentix/frontend-design-ultra",
   "license": "Apache-2.0",
   "keywords": [
     "frontend",
@@ -19,17 +19,18 @@
   "skills": "./skills/",
   "interface": {
     "displayName": "Frontend Design Premium",
-    "shortDescription": "Production UX discipline for frontend agents",
+    "shortDescription": "Production UX for frontend AI",
     "longDescription": "Adds durable design context, cross-screen behavioral consistency, resilient interaction states, accessibility, localization, and verification to frontend implementation workflows.",
-    "developerName": "TryHand Co., Ltd",
+    "developerName": "Vigentix Co., Ltd",
     "category": "Developer Tools",
     "capabilities": [
       "Read",
       "Write"
     ],
-    "websiteURL": "https://github.com/TryHand-Co-Ltd/frontend-design-premium",
-    "privacyPolicyURL": "https://github.com/TryHand-Co-Ltd/frontend-design-premium/blob/main/PRIVACY.md",
-    "termsOfServiceURL": "https://github.com/TryHand-Co-Ltd/frontend-design-premium/blob/main/TERMS.md",
+    "websiteURL": "https://github.com/Vigentix/frontend-design-ultra",
+    "supportURL": "https://github.com/Vigentix/frontend-design-ultra/issues",
+    "privacyPolicyURL": "https://github.com/Vigentix/frontend-design-ultra/blob/main/PRIVACY.md",
+    "termsOfServiceURL": "https://github.com/Vigentix/frontend-design-ultra/blob/main/TERMS.md",
     "defaultPrompt": [
       "Build this application UI with production UX contracts.",
       "Review this frontend for UX consistency and resilience.",
