@@ -1,21 +1,21 @@
 ---
-name: frontend-design-premium
+name: frontend-design-ultra
 description: Production UX and durable design-context layer that must be used together with the upstream frontend-design skill when building, modifying, reviewing, or refactoring application UI. Use for dashboards, admin tools, SaaS screens, forms, tables, CRUD flows, multi-screen apps, design systems, localized products, Japan-market products, and Japanese-facing UI—even when the request only says “build”, “implement”, or names one screen. Proactively creates or maintains project DESIGN.md taste context, enforces cross-screen behavioral consistency, resilient interaction states, localization, Japan-native market/content/visual routing, layout stability, accessibility, and verification.
 metadata:
   compatibility: Requires the separately installed frontend-design Agent Skill. Python 3 is optional for bundled resolver and validation scripts.
-  author: frontend-design-premium contributors
-  version: "1.4.2"
+  author: frontend-design-ultra contributors
+  version: "2.0.0"
   upstream-skill: frontend-design
   upstream-tested:
     revision: "2026-02 — initial compatibility"
     digest: "1608ea77fbb6fc30d13a97d12cfa8ebf31358d40f0dd97beed24829d6b3f45dd"
-    tested-with-premium: "1.4.2"
+    tested-with-ultra: "2.0.0"
   compatibility-policy:
     strict-on-release: true
     warn-on-untested: true
 ---
 
-# Frontend Design Premium
+# Frontend Design Ultra
 
 Treat `frontend-design` as the visual-design base, project-root `DESIGN.md` as durable taste memory, and this skill as the production-behavior contract. Deliver a UI that is distinctive, operationally coherent, and consistent across future screens and agent sessions.
 
@@ -43,10 +43,10 @@ Apply both skills. Upstream owns subject-specific aesthetic direction; this skil
 
 Before reading any reference, classify the target:
 
-- **Product / admin / SaaS / dashboard / forms / CRUD / tool:** premium behavior wins. You will read all relevant references, establish DESIGN.md, enforce consistency contracts, verify interaction states, and follow the full workflow below.
-- **Marketing landing page / brand site / content site / one-shot hero:** upstream `frontend-design` owns the creative direction. This premium skill adds accessibility, layout stability, scrollbar, and reduced-motion rules from §4. Do **not** force UX-CONTRACT.md, consistency-system.md, data-entry-patterns.md, async-resilience.md, or interaction-contract.md on a page with no application behavior. Locale, market, content, typography, trust, and accessibility rules still apply to the audience being served; a Japan-targeted marketing page is not exempt from the Japan-market gate below.
+- **Product / admin / SaaS / dashboard / forms / CRUD / tool:** Ultra behavior wins. You will read all relevant references, establish DESIGN.md, enforce consistency contracts, verify interaction states, and follow the full workflow below.
+- **Marketing landing page / brand site / content site / one-shot hero:** upstream `frontend-design` owns the creative direction. This Ultra skill adds accessibility, layout stability, scrollbar, and reduced-motion rules from §4. Do **not** force UX-CONTRACT.md, consistency-system.md, data-entry-patterns.md, async-resilience.md, or interaction-contract.md on a page with no application behavior. Locale, market, content, typography, trust, and accessibility rules still apply to the audience being served; a Japan-targeted marketing page is not exempt from the Japan-market gate below.
 
-If the brief mixes both (landing + admin), treat each route group by its register. The authenticated/admin section follows the full premium contract; the marketing shell follows upstream with premium polish only.
+If the brief mixes both (landing + admin), treat each route group by its register. The authenticated/admin section follows the full Ultra contract; the marketing shell follows upstream with Ultra polish only.
 
 Apply this gate once at the start. Revisit only when the brief pivots between registers.
 
@@ -89,7 +89,7 @@ Distinguish authoritative policy from implementation evidence:
   | Maintained UX-CONTRACT.md or equivalent | Authoritative for observable frontend behavior |
   | Canonical tests and shared implementation | Evidence, not policy |
   | Consistent sibling-screen behavior | Strong evidence |
-  | Premium defaults | Fallback |
+  | Ultra defaults | Fallback |
 
 If two authoritative sources present conflicting rules and no maintained resolution exists, surface the conflict explicitly — do not silently favour one. Read `references/decision-matrix.md` for conflict-handling rules.
 
@@ -298,7 +298,7 @@ At minimum:
 
 1. Run `python <this-skill-dir>/scripts/audit_project.py <project-root> --mode strict`, fix blocking findings, and keep its JSON output as static evidence. The audit never substitutes for project-owned runtime checks.
 2. Confirm `DESIGN.md` was read or appropriately created/reconciled; lint it after changes, verify the documented runtime token mapping, and inspect drift against generated/adapted tokens and shared components.
-3. Run the repository's formatter, typecheck, tests, build, and every command configured in `premium-ui.json`; report actual results rather than inferring them from static inspection.
+3. Run the repository's formatter, typecheck, tests, build, and every command configured in `ultra-ui.json`; report actual results rather than inferring them from static inspection.
 4. Exercise the changed workflow in a real browser when available, including success, failure, loading, empty/no-results, keyboard, one narrow viewport, and the open state of any select/listbox popup.
 5. Compare the result with at least one sibling screen for visual language, navigation, feedback, labels, and state behavior.
 6. Exercise applicable offline, stale/conflict, session, locale/theme, long-content, and reduced-motion states rather than testing only the happy path.

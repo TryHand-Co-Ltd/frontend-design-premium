@@ -21,7 +21,7 @@ import sys
 from pathlib import Path
 
 SOURCE = Path(__file__).resolve().parents[1]
-SKILL_NAME = "frontend-design-premium"
+SKILL_NAME = "frontend-design-ultra"
 TARGETS = {
     "agents": Path.home() / ".agents" / "skills" / SKILL_NAME,
     "claude": Path.home() / ".claude" / "skills" / SKILL_NAME,

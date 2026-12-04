@@ -1,4 +1,4 @@
-# Golden Test Report — frontend-design-premium
+# Golden Test Report — frontend-design-ultra
 
 ## v1.4.0 date-picker locale candidate — 2026-08-10
 

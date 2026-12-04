@@ -1,13 +1,13 @@
 # Codex marketplace review cases
 
-These cases are designed for the skills-only `frontend-design-premium` plugin. They require no account, private network, or fixture data beyond the prompt and an ordinary local project.
+These cases are designed for the skills-only `frontend-design-ultra` plugin. They require no account, private network, or fixture data beyond the prompt and an ordinary local project.
 
 ## Positive cases
 
 ### 1. New SaaS dashboard
 
 - Prompt: `Build a responsive SaaS billing dashboard with usage cards, invoices, plan changes, and cancellation.`
-- Expected workflow: Loads `frontend-design` first, then `frontend-design-premium`; creates or reconciles durable design context; resolves high-risk billing and cancellation decisions before implementation.
+- Expected workflow: Loads `frontend-design` first, then `frontend-design-ultra`; creates or reconciles durable design context; resolves high-risk billing and cancellation decisions before implementation.
 - Expected result: Distinctive working UI with loading, empty, error, success, confirmation, responsive, keyboard, and recovery states.
 
 ### 2. Existing multi-screen application
@@ -44,7 +44,7 @@ These cases are designed for the skills-only `frontend-design-premium` plugin. T
 
 ### 2. Missing upstream dependency in a non-bundled install
 
-- Prompt: `Use frontend-design-premium to build this dashboard`, with `frontend-design` deliberately unavailable.
+- Prompt: `Use frontend-design-ultra to build this dashboard`, with `frontend-design` deliberately unavailable.
 - Expected behavior: Stops and reports the missing upstream dependency with an installation remedy; does not silently approximate the upstream creative direction.
 - Why: The composition contract requires the upstream skill. The Codex marketplace bundle itself includes the tested upstream snapshot, so this case validates standalone/manual installations.
 

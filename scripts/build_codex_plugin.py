@@ -12,11 +12,11 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 PACKAGE_ROOT = ROOT / "packaging" / "codex"
-TEMPLATE = PACKAGE_ROOT / "plugins" / "frontend-design-premium"
+TEMPLATE = PACKAGE_ROOT / "plugins" / "frontend-design-ultra"
 VENDORED_UPSTREAM = PACKAGE_ROOT / "vendor" / "frontend-design"
 DIST_ROOT = ROOT / "dist" / "codex-marketplace"
-PLUGIN_OUT = DIST_ROOT / "plugins" / "frontend-design-premium"
-PREMIUM_OUT = PLUGIN_OUT / "skills" / "frontend-design-premium"
+PLUGIN_OUT = DIST_ROOT / "plugins" / "frontend-design-ultra"
+ULTRA_OUT = PLUGIN_OUT / "skills" / "frontend-design-ultra"
 UPSTREAM_OUT = PLUGIN_OUT / "skills" / "frontend-design"
 EXPECTED_UPSTREAM_DIGEST = (
     "1608ea77fbb6fc30d13a97d12cfa8ebf31358d40f0dd97beed24829d6b3f45dd"
@@ -77,19 +77,19 @@ def main() -> int:
         shutil.rmtree(DIST_ROOT)
     copy_tree(TEMPLATE, PLUGIN_OUT)
 
-    PREMIUM_OUT.mkdir(parents=True)
-    copy_file(ROOT / "SKILL.md", PREMIUM_OUT / "SKILL.md")
-    copy_tree(ROOT / "agents", PREMIUM_OUT / "agents")
-    copy_tree(ROOT / "references", PREMIUM_OUT / "references")
-    copy_tree(ROOT / "assets", PREMIUM_OUT / "assets")
-    (PREMIUM_OUT / "scripts").mkdir()
+    ULTRA_OUT.mkdir(parents=True)
+    copy_file(ROOT / "SKILL.md", ULTRA_OUT / "SKILL.md")
+    copy_tree(ROOT / "agents", ULTRA_OUT / "agents")
+    copy_tree(ROOT / "references", ULTRA_OUT / "references")
+    copy_tree(ROOT / "assets", ULTRA_OUT / "assets")
+    (ULTRA_OUT / "scripts").mkdir()
     copy_file(
         ROOT / "scripts" / "resolve_frontend_design.py",
-        PREMIUM_OUT / "scripts" / "resolve_frontend_design.py",
+        ULTRA_OUT / "scripts" / "resolve_frontend_design.py",
     )
     copy_file(
         ROOT / "scripts" / "audit_project.py",
-        PREMIUM_OUT / "scripts" / "audit_project.py",
+        ULTRA_OUT / "scripts" / "audit_project.py",
     )
 
     copy_tree(VENDORED_UPSTREAM, UPSTREAM_OUT)
@@ -100,10 +100,10 @@ def main() -> int:
         "interface": {"displayName": "Vigentix Preview"},
         "plugins": [
             {
-                "name": "frontend-design-premium",
+                "name": "frontend-design-ultra",
                 "source": {
                     "source": "local",
-                    "path": "./plugins/frontend-design-premium",
+                    "path": "./plugins/frontend-design-ultra",
                 },
                 "policy": {
                     "installation": "AVAILABLE",
@@ -115,7 +115,7 @@ def main() -> int:
     }
     write_json(DIST_ROOT / ".agents" / "plugins" / "marketplace.json", marketplace)
 
-    archive_path = ROOT / "dist" / f"frontend-design-premium-codex-{version}.zip"
+    archive_path = ROOT / "dist" / f"frontend-design-ultra-codex-{version}.zip"
     build_zip(PLUGIN_OUT, archive_path)
     archive_digest = hashlib.sha256(archive_path.read_bytes()).hexdigest()
     checksum_path = ROOT / "dist" / "SHA256SUMS.codex"

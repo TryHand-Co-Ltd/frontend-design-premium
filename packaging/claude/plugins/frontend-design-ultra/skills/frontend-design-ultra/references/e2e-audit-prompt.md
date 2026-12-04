@@ -1,6 +1,6 @@
 # E2E Audit Prompt
 
-Reusable prompt for running a static contract audit of any frontend project against `frontend-design-premium` (v1.0+).
+Reusable prompt for running a static contract audit of any frontend project against `frontend-design-ultra` (v2.0+).
 
 ## Usage
 
@@ -9,7 +9,7 @@ Copy the block below, replace `TARGET_PROJECTS` with the actual paths, and give 
 ---
 
 ```text
-Bạn là agent dùng skill `frontend-design-premium` (v1.0) + upstream `frontend-design`.
+Bạn là agent dùng skill `frontend-design-ultra` (v2.0+) + upstream `frontend-design`.
 NHIỆM VỤ: audit-only trên project thật — KHÔNG edit, KHÔNG commit, KHÔNG refactor.
 
 Targets (Windows):

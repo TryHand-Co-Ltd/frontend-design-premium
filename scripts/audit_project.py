@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Deterministic, non-executing audit for frontend-design-premium projects."""
+"""Deterministic, non-executing audit for frontend-design-ultra projects."""
 
 from __future__ import annotations
 
@@ -83,7 +83,7 @@ def finding(
     message: str,
     remediation: str,
     *,
-    file: str = "premium-ui.json",
+    file: str = "ultra-ui.json",
     line: int | None = None,
     severity: str = "error",
     category: str = "violation",
@@ -532,7 +532,7 @@ def load_manifest(path: Path) -> tuple[dict[str, Any], list[Finding]]:
         return {}, [finding(
             "config.invalid-json",
             f"Cannot parse project manifest: {error}",
-            "Fix the JSON syntax or pass --config with a valid premium-ui.json file.",
+            "Fix the JSON syntax or pass --config with a valid manifest.",
             file=str(path),
             category="unresolved",
         )]
@@ -890,7 +890,11 @@ def inspect_evidence(project_root: Path, manifest: dict[str, Any]) -> list[Findi
 
 def audit_project(project_root: Path, mode: str, config_path: Path | None = None) -> AuditResult:
     root = project_root.resolve()
-    manifest_path = config_path.resolve() if config_path else root / "premium-ui.json"
+    manifest_path = config_path.resolve() if config_path else root / "ultra-ui.json"
+    if config_path is None and not manifest_path.exists():
+        legacy_manifest = root / "premium-ui.json"
+        if legacy_manifest.exists():
+            manifest_path = legacy_manifest
     manifest, config_findings = load_manifest(manifest_path)
     if config_findings:
         return AuditResult(mode, root, tuple(config_findings))
@@ -930,7 +934,7 @@ def main(argv: list[str] | None = None) -> int:
     result = audit_project(args.project_root, args.mode, args.config)
     rendered = json.dumps(result.to_dict(), ensure_ascii=False, indent=2, sort_keys=True) + "\n"
     if not args.no_write:
-        output = args.output or args.project_root / "premium-audit.json"
+        output = args.output or args.project_root / "ultra-audit.json"
         try:
             output.parent.mkdir(parents=True, exist_ok=True)
             output.write_text(rendered, encoding="utf-8")

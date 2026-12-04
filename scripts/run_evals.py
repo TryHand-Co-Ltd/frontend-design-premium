@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Eval runner for frontend-design-premium.
+Eval runner for frontend-design-ultra.
 
 This is a structured evaluation harness. It does not automate an agent;
 it provides the scaffolding to run each eval prompt with and without
@@ -56,7 +56,7 @@ def list_evals(evals):
 
 def print_checklist(evals):
     print("=" * 70)
-    print("  Eval Checklist — frontend-design-premium")
+    print("  Eval Checklist — frontend-design-ultra")
     print("=" * 70)
     print()
     for e in evals:
@@ -208,7 +208,7 @@ def main():
     evals, skill_name = load_evals()
 
     if len(sys.argv) < 2 or sys.argv[1] in ("--help", "-h", "help"):
-        print(f"frontend-design-premium Eval Runner ({skill_name})")
+        print(f"frontend-design-ultra Eval Runner ({skill_name})")
         print()
         print("Commands:")
         print("  (no args)    List all evals")

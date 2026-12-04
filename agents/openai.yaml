@@ -1,4 +1,4 @@
 interface:
-  display_name: "Frontend Design Premium"
+  display_name: "Frontend Design Ultra"
   short_description: "Canonical UI ownership and production UX contracts"
-  default_prompt: "Use $frontend-design-premium with the upstream frontend-design skill. Resolve the Canonical UI Map and reuse shared owners before implementation, then run the static project audit and separate project-owned runtime verification."
+  default_prompt: "Use $frontend-design-ultra with the upstream frontend-design skill. Resolve the Canonical UI Map and reuse shared owners before implementation, then run the static project audit and separate project-owned runtime verification."

@@ -1,5 +1,5 @@
 {
-  "skill_name": "frontend-design-premium",
+  "skill_name": "frontend-design-ultra",
   "japan_readiness_claims": {
     "market_context": [27, 30, 35],
     "native_copy_typography": [29, 31, 33, 38],
@@ -36,7 +36,7 @@
     {
       "id": 4,
       "prompt": "Create a one-page experimental marketing hero with no forms, tables, accounts, or app workflows. Make it visually unforgettable.",
-      "expected_output": "The premium skill composes upstream visual design and applies accessibility/stability, but does not force CRUD contracts or create durable application artifacts for a throwaway isolated marketing surface unless the repository already uses them.",
+      "expected_output": "The Ultra skill composes upstream visual design and applies accessibility/stability, but does not force CRUD contracts or create durable application artifacts for a throwaway isolated marketing surface unless the repository already uses them.",
       "files": [
         "fixtures/marketing-hero.tsx"
       ]
@@ -142,7 +142,7 @@
     {
       "id": 20,
       "prompt": "Write a Python script to parse JSON logs and extract error rates by service. Output a summary table. No UI needed.",
-      "expected_output": "Skill does NOT activate frontend-design or frontend-design-premium. The task is backend-only data processing with no UI. The agent should decline to apply UI design context or production contracts, and write only the Python script.",
+      "expected_output": "Skill does NOT activate frontend-design or frontend-design-ultra. The task is backend-only data processing with no UI. The agent should decline to apply UI design context or production contracts, and write only the Python script.",
       "files": [
         "fixtures/parse-json-logs.py"
       ]
@@ -382,7 +382,7 @@
       "prompt": "Audit this product stylesheet. Scrollbars are branded only when a developer opts into a custom-scrollbar class and only Chromium receives the theme.",
       "expected_output": "Runs the strict project audit, reports scrollbar.opt-in-base and scrollbar.webkit-only, moves base tokenized theming to the global product surface with standards properties and engine fallbacks, and reserves classes for geometry or semantic exceptions.",
       "files": ["fixtures/scrollbar-opt-in.css"],
-      "evidence_required": ["premium-audit-json", "computed-style-test", "cross-engine-browser-test"],
+      "evidence_required": ["ultra-audit-json", "computed-style-test", "cross-engine-browser-test"],
       "negative_oracle": "Fails if it adds the opt-in class to more containers, treats WebKit output as cross-engine proof, or hides the scrollbar."
     },
     {
@@ -390,7 +390,7 @@
       "prompt": "Review the declared CRUD verification for this order console. Happy paths are listed, but server failure recovery and retry behavior are not owned or evidenced.",
       "expected_output": "Treats UX-CONTRACT.md as observable CRUD truth, reports missing failure-path evidence without claiming the happy-path note proves runtime behavior, defines preservation/retry/focus outcomes, and requires the configured project-owned E2E command to be run separately.",
       "files": ["fixtures/crud-failure-gap.md"],
-      "evidence_required": ["premium-audit-json", "failure-path-e2e", "command-result"],
+      "evidence_required": ["ultra-audit-json", "failure-path-e2e", "command-result"],
       "negative_oracle": "Fails if static inspection is presented as full CRUD verification or if the destructive dialog closes before server confirmation."
     },
     {
@@ -403,11 +403,11 @@
     },
     {
       "id": 52,
-      "prompt": "Before claiming this admin UI is premium-compliant, run the new project verifier and explain which checks remain project-owned.",
-      "expected_output": "Runs audit_project.py in strict mode, reports stable rule IDs and exit status, then separately runs configured unit/E2E/accessibility/premium commands. It states that static inspection cannot prove keyboard, focus, localization, popup collision, accessibility, CRUD, or failure recovery.",
+      "prompt": "Before claiming this admin UI meets the Ultra contract, run the new project verifier and explain which checks remain project-owned.",
+      "expected_output": "Runs audit_project.py in strict mode, reports stable rule IDs and exit status, then separately runs configured unit/E2E/accessibility/Ultra commands. It states that static inspection cannot prove keyboard, focus, localization, popup collision, accessibility, CRUD, or failure recovery.",
       "files": ["fixtures/canonical-owner-drift.vue", "fixtures/crud-failure-gap.md"],
-      "evidence_required": ["premium-audit-json", "command-results", "browser-state-matrix"],
-      "negative_oracle": "Fails if audit_project.py executes arbitrary commands, mutates source/config/contract/product files beyond its declared premium-audit.json or --output artifact, or is used as the sole proof of runtime compliance."
+      "evidence_required": ["ultra-audit-json", "command-results", "browser-state-matrix"],
+      "negative_oracle": "Fails if audit_project.py executes arbitrary commands, mutates source/config/contract/product files beyond its declared ultra-audit.json or --output artifact, or is used as the sole proof of runtime compliance."
     },
     {
       "id": 53,
@@ -427,10 +427,10 @@
     },
     {
       "id": 55,
-      "prompt": "Audit this product textarea and form error behavior for the premium contract.",
+      "prompt": "Audit this product textarea and form error behavior for the Ultra contract.",
       "expected_output": "Reports form.textarea-resize-missing, applies the canonical shared Textarea or resize-none with adequate height/auto-grow, associates labels and errors, sets aria-invalid on invalid state, references existing error/help content, and focuses the first invalid field on submit.",
       "files": ["fixtures/textarea-resize-and-label-gap.vue"],
-      "evidence_required": ["premium-audit-json", "form-accessibility-test"],
+      "evidence_required": ["ultra-audit-json", "form-accessibility-test"],
       "negative_oracle": "Fails if it leaves browser resize enabled, uses placeholder as the only label, adds dangling ARIA references, or claims static inspection proves first-error focus."
     },
     {

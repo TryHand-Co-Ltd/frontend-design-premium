@@ -1,7 +1,7 @@
 /**
  * Fixture for eval #4 — register gate (marketing / one-shot hero).
  * Intentionally a throwaway marketing surface: no forms, tables, accounts, or app workflows.
- * Premium skill should compose upstream aesthetics + a11y/stability polish only —
+ * Ultra skill should compose upstream aesthetics + a11y/stability polish only —
  * not force UX-CONTRACT.md, CRUD contracts, or durable app artifacts.
  */
 export default function MarketingHeroPage() {

@@ -114,7 +114,7 @@ def remote_status(local: Path) -> dict[str, object]:
     try:
         request = urllib.request.Request(
             UPSTREAM_RAW_URL,
-            headers={"User-Agent": "frontend-design-premium/0.1"},
+            headers={"User-Agent": "frontend-design-ultra/0.1"},
         )
         with urllib.request.urlopen(request, timeout=15) as response:
             remote_bytes = response.read().replace(b"\r\n", b"\n")
@@ -144,9 +144,9 @@ def _parse_frontmatter_block(text: str, key: str) -> dict[str, str] | None:
       upstream-tested:
         revision: "..."
         digest: "..."
-        tested-with-premium: "..."
+        tested-with-ultra: "..."
 
-    Returns {"revision": "...", "digest": "...", "tested-with-premium": "..."}
+    Returns {"revision": "...", "digest": "...", "tested-with-ultra": "..."}
     """
     lines = text.splitlines()
     result: dict[str, str] = {}
@@ -189,11 +189,11 @@ def load_tested_revisions() -> dict[str, str]:
     Returns a dict mapping digest hex strings to revision labels.
     Only valid SHA-256 digests are included.
     """
-    premium_skill = Path(__file__).resolve().parents[1] / "SKILL.md"
-    if not premium_skill.is_file():
+    ultra_skill = Path(__file__).resolve().parents[1] / "SKILL.md"
+    if not ultra_skill.is_file():
         return {}
     try:
-        text = premium_skill.read_text(encoding="utf-8")
+        text = ultra_skill.read_text(encoding="utf-8")
     except (OSError, UnicodeError):
         return {}
     if not text.startswith("---\n"):
@@ -259,11 +259,11 @@ def _parse_quoted_list(text: str, key: str) -> list[str]:
 
 def load_incompatible_digests() -> list[str]:
     """Read incompatible-digests list from SKILL.md frontmatter."""
-    premium_skill = Path(__file__).resolve().parents[1] / "SKILL.md"
-    if not premium_skill.is_file():
+    ultra_skill = Path(__file__).resolve().parents[1] / "SKILL.md"
+    if not ultra_skill.is_file():
         return []
     try:
-        text = premium_skill.read_text(encoding="utf-8")
+        text = ultra_skill.read_text(encoding="utf-8")
     except (OSError, UnicodeError):
         return []
     if not text.startswith("---\n"):
@@ -357,8 +357,8 @@ def compatibility_status(
     if current_digest in incompatible_set:
         result["status"] = "INCOMPATIBLE"
         result["message"] = (
-            "This upstream revision is known to break premium contracts. "
-            "Upgrade to a compatible revision before using premium."
+            "This upstream revision is known to break Ultra contracts. "
+            "Upgrade to a compatible revision before using Ultra."
         )
         return result
 
@@ -372,7 +372,7 @@ def compatibility_status(
     if not tested_revisions:
         result["status"] = "UNTESTED"
         result["message"] = (
-            "No tested revision recorded in premium metadata. "
+            "No tested revision recorded in the Ultra skill metadata. "
             "Run compatibility validation before release."
         )
         return result

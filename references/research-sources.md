@@ -10,7 +10,7 @@ This skill deliberately composes the upstream visual-design skill instead of cop
 - [Anthropic `skill-creator`](https://github.com/anthropics/skills/tree/main/skills/skill-creator) — description triggering, progressive disclosure, eval-driven iteration.
 - [Anthropic `frontend-design`](https://github.com/anthropics/skills/tree/main/skills/frontend-design) — separately installed aesthetic base loaded at runtime.
 
-The standard frontmatter does not define `extends`, `inherits`, or dependency resolution. Runtime composition is therefore the portable approach: load the installed `frontend-design` each invocation and keep premium rules in a separate skill. A metadata dependency key is informational only and must not be treated as enforcement.
+The standard frontmatter does not define `extends`, `inherits`, or dependency resolution. Runtime composition is therefore the portable approach: load the installed `frontend-design` each invocation and keep Ultra rules in a separate skill. A metadata dependency key is informational only and must not be treated as enforcement.
 
 ## Durable design context
 

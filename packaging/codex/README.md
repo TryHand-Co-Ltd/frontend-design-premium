@@ -17,7 +17,7 @@ Install the local preview with:
 
 ```powershell
 codex plugin marketplace add ./dist/codex-marketplace
-codex plugin add frontend-design-premium@vigentix-preview
+codex plugin add frontend-design-ultra@vigentix-preview
 ```
 
 This package is self-contained. For a direct source installation that follows

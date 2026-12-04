@@ -4,6 +4,16 @@ All notable changes to this skill are documented here.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](VERSIONING.md).
 
+## 2.0.0 - 2026-12-05
+
+### Changed
+
+- Renamed the plugin and skill to Frontend Design Ultra with the
+  `frontend-design-ultra` ID across Codex, Claude Code, Cursor, and direct
+  installs. Existing installations need to install the new ID.
+- Renamed the default audit files to `ultra-ui.json` and `ultra-audit.json`.
+  The auditor still accepts configurations under the previous name.
+
 ## 1.4.2 - 2026-12-05
 
 ### Changed

@@ -1,4 +1,4 @@
-# frontend-design-premium
+# frontend-design-ultra
 
 A production UX Agent Skill that composes with Anthropic's [`frontend-design`](https://github.com/anthropics/skills/tree/main/skills/frontend-design) skill.
 
@@ -13,7 +13,7 @@ machine-readable compatibility and review-policy contract used by the Pilot
 Base; [`references/pilot-review.md`](references/pilot-review.md) defines its
 P0-P3 semantic review levels.
 
-`frontend-design` provides the brief-specific visual direction. `frontend-design-premium` turns that direction into durable project context and adds the production behavior usually required by real applications: cross-screen consistency, data workflows, advanced inputs, resilient async states, localization, accessibility, layout stability, and verification.
+`frontend-design` provides the brief-specific visual direction. `frontend-design-ultra` turns that direction into durable project context and adds the production behavior usually required by real applications: cross-screen consistency, data workflows, advanced inputs, resilient async states, localization, accessibility, layout stability, and verification.
 
 ## Why composition instead of a fork?
 
@@ -48,10 +48,10 @@ Build and validate the self-contained skills-only marketplace package:
 ```bash
 python scripts/build_codex_plugin.py
 python ~/.codex/skills/.system/plugin-creator/scripts/validate_plugin.py \
-  dist/codex-marketplace/plugins/frontend-design-premium
+  dist/codex-marketplace/plugins/frontend-design-ultra
 ```
 
-The generated review archive is written to `dist/frontend-design-premium-codex-1.4.2.zip`.
+The generated review archive is written to `dist/frontend-design-ultra-codex-2.0.0.zip`.
 It bundles the tested upstream `frontend-design` snapshot and verifies its recorded digest during every build. See [`packaging/codex/README.md`](packaging/codex/README.md) for local marketplace testing.
 
 #### Claude Code
@@ -61,7 +61,7 @@ Install the self-contained plugin directly from GitHub:
 
 ```bash
 claude plugin marketplace add Vigentix/frontend-design-ultra
-claude plugin install frontend-design-premium@vigentix
+claude plugin install frontend-design-ultra@vigentix
 ```
 
 The Claude package bundles the same compatibility-tested upstream
@@ -70,7 +70,7 @@ The Claude package bundles the same compatibility-tested upstream
 ```bash
 python scripts/build_claude_plugin.py
 claude plugin validate --strict .
-claude plugin validate --strict packaging/claude/plugins/frontend-design-premium
+claude plugin validate --strict packaging/claude/plugins/frontend-design-ultra
 ```
 
 See [`packaging/claude/README.md`](packaging/claude/README.md) for local testing and release details.
@@ -79,9 +79,9 @@ See [`packaging/claude/README.md`](packaging/claude/README.md) for local testing
 
 The repository also contains a portable, self-contained Agent Plugin for
 Cursor. Once the public listing is approved, open **Customize**, search for
-**Frontend Design Premium**, select **Install**, and choose project or user
-scope. Cursor can select the skills automatically, or invoke the premium layer
-manually with `/frontend-design-premium`.
+**Frontend Design Ultra**, select **Install**, and choose project or user
+scope. Cursor can select the skills automatically, or invoke the Ultra layer
+manually with `/frontend-design-ultra`.
 
 Build the package and GitHub release fallback archive with:
 
@@ -90,10 +90,22 @@ python scripts/build_cursor_plugin.py
 python scripts/validate_skill.py
 ```
 
-The build writes `dist/frontend-design-premium-cursor-1.4.2.zip` and
+The build writes `dist/frontend-design-ultra-cursor-2.0.0.zip` and
 `dist/SHA256SUMS.cursor`. See
 [`packaging/cursor/README.md`](packaging/cursor/README.md) for local Cursor
 testing and Marketplace submission details.
+
+### Upgrading from Frontend Design Premium
+
+Version 2.0 uses the new plugin and skill ID `frontend-design-ultra`. Remove
+the old plugin or skill entry from your harness and install Ultra using the
+instructions above. For a source install, update the checkout before running
+its installer. Update prompts and project setup to use
+`/frontend-design-ultra`.
+
+The auditor looks for `ultra-ui.json` first and still reads existing
+`premium-ui.json` files when the new file is absent. Its default report is
+`ultra-audit.json`. Use `--output` if your automation needs the previous path.
 
 ### Direct source installation
 
@@ -109,9 +121,9 @@ Verify the required `frontend-design` skill is installed:
 python scripts/install.py --check
 ```
 
-If missing, install it separately (the premium skill depends on it at runtime).
+If missing, install it separately (the Ultra skill depends on it at runtime).
 `frontend-design` is distributed as an agent skill — clone or copy it into the same harness `skills/` directory
-where you install this premium skill:
+where you install this Ultra skill:
 
 ```bash
 # Example: install upstream from Anthropic's skills repo
@@ -119,8 +131,8 @@ git clone https://github.com/anthropics/skills.git /tmp/anthropics-skills
 cp -R /tmp/anthropics-skills/skills/frontend-design ~/.agents/skills/frontend-design
 # Or symlink: ln -s /tmp/anthropics-skills/skills/frontend-design ~/.agents/skills/frontend-design
 
-# Then install this premium skill
-cd ~/frontend-design-premium
+# Then install this Ultra skill
+cd ~/frontend-design-ultra
 python scripts/install.py --target all
 ```
 
@@ -142,7 +154,7 @@ Restart the harness if it does not support live skill discovery.
 
 | Command | What it does |
 |---------|-------------|
-| `python scripts/install.py --version` | Print skill version (`v1.4.2`) |
+| `python scripts/install.py --version` | Print skill version (`v2.0.0`) |
 | `python scripts/install.py --check` | Compare source version against each installed target |
 | `python scripts/install.py --list-targets` | Show install status per harness (link type + version) |
 | `python scripts/install.py --target agents` | Install to `.agents/skills/` (default) |
@@ -160,24 +172,24 @@ Restart the harness if it does not support live skill discovery.
 A short request is sufficient:
 
 ```text
-/frontend-design-premium Build the API key management workflow from the current product plan.
+/frontend-design-ultra Build the API key management workflow from the current product plan.
 ```
 
 To debug dependency loading in a harness that supports stacked skills:
 
 ```text
-/frontend-design /frontend-design-premium Build the API key management workflow.
+/frontend-design /frontend-design-ultra Build the API key management workflow.
 ```
 
-Normal use should not require manual stacking because the premium skill explicitly loads its upstream dependency.
+Normal use should not require manual stacking because the Ultra skill explicitly loads its upstream dependency.
 
 #### 5. Team installation
 
 **Author flow** (one person per team):
 
 ```bash
-git clone https://github.com/Vigentix/frontend-design-ultra.git frontend-design-premium
-cd frontend-design-premium
+git clone https://github.com/Vigentix/frontend-design-ultra.git frontend-design-ultra
+cd frontend-design-ultra
 python scripts/install.py --target all
 ```
 
@@ -197,12 +209,12 @@ python scripts/install.py --upgrade
 **Alternative — Git submodule:**
 
 ```bash
-git submodule add https://github.com/Vigentix/frontend-design-ultra .skills/frontend-design-premium
-git submodule update --remote .skills/frontend-design-premium
-python .skills/frontend-design-premium/scripts/install.py --upgrade
+git submodule add https://github.com/Vigentix/frontend-design-ultra .skills/frontend-design-ultra
+git submodule update --remote .skills/frontend-design-ultra
+python .skills/frontend-design-ultra/scripts/install.py --upgrade
 ```
 
-The submodule path replaces `scripts/` with `.skills/frontend-design-premium/scripts/` in commands above. `--upgrade` runs `git pull` inside the submodule, so `submodule update --remote` is only needed to switch the pinned commit.
+The submodule path replaces `scripts/` with `.skills/frontend-design-ultra/scripts/` in commands above. `--upgrade` runs `git pull` inside the submodule, so `submodule update --remote` is only needed to switch the pinned commit.
 
 ## Durable project context
 
@@ -283,7 +295,7 @@ Patterns are conditional. The skill does not force every component or interactio
 ## Repository structure
 
 ```text
-frontend-design-premium/
+frontend-design-ultra/
 ├── agents/
 │   └── openai.yaml
 ├── CHANGELOG.md

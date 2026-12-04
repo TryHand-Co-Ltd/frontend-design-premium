@@ -38,7 +38,7 @@ marketplace consumers do not need a separate upstream installation.
 | Upstream upgraded, digest unchanged | No action | None |
 | Upstream upgraded, digest changed, behavioral diff is **cosmetic only** | Run evals, confirm, update `upstream-tested.digest` in SKILL.md | PATCH |
 | Upstream upgraded, digest changed, **observable change** in visual direction, subject/audience inference, or planning verbosity | Run full evals, review diffs against 6+ project baselines, update tested digest | MINOR |
-| Upstream upgraded, digest changed, **breaking change** to premium contract precedence, safety invariants, or access rules | Run full compatibility eval, update tested digest, document migration | MAJOR |
+| Upstream upgraded, digest changed, **breaking change** to Ultra contract precedence, safety invariants, or access rules | Run full compatibility eval, update tested digest, document migration | MAJOR |
 
 ### Upgrade workflow
 
@@ -50,7 +50,7 @@ When upstream changes:
 4. Run the eval suite and compare outputs against the previous tested upstream.
 5. Review changed outputs: business-context grounding, register classification, visual direction, DESIGN.md content.
 6. If changes are acceptable, update `upstream-tested.digest` in `SKILL.md`, `integrations/pilot.json`, and the vendored upstream metadata.
-7. Bump premium version per the table above.
+7. Bump the Ultra version per the table above.
 8. Build both marketplace packages and confirm their vendored digest matches.
 9. Update CHANGELOG with the upstream revision and summary of behavioral changes.
 

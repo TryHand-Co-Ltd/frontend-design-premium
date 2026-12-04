@@ -28,7 +28,7 @@ Resolve conflicts in this order:
 2. Maintained `UX-CONTRACT.md` or equivalent.
 3. Maintained shared primitive.
 4. Consistent sibling workflow.
-5. Premium default.
+5. Ultra default.
 
 When a canonical owner exists, reuse it or extend it through a business-named variant. Do not introduce an equivalent screen-local component, hook, stylesheet, validation flow, toast, or CRUD behavior. Copy count does not establish authority, and contracts must not be rewritten merely to legitimize drift.
 
@@ -38,7 +38,7 @@ The absence of a UI library does not automatically make native controls canonica
 
 ## Optional project manifest
 
-`premium-ui.json` makes ownership and evidence machine-readable without forcing a framework:
+`ultra-ui.json` makes ownership and evidence machine-readable without forcing a framework:
 
 ```json
 {
@@ -51,12 +51,12 @@ The absence of a UI library does not automatically make native controls canonica
     "Select/Listbox": "authored",
     "Date": "typed"
   },
-  "requiredCommands": ["unit", "e2e", "accessibility", "premium"],
+  "requiredCommands": ["unit", "e2e", "accessibility", "ultra"],
   "commands": {
     "unit": "npm run test:unit",
     "e2e": "npm run test:e2e",
     "accessibility": "npm run test:a11y",
-    "premium": "npm run verify:premium"
+    "ultra": "npm run verify:ultra"
   },
   "evidence": {
     "crudFullFlow": "tests/e2e/orders-crud.spec.ts",
@@ -76,7 +76,7 @@ python scripts/audit_project.py <project-root> --mode report
 python scripts/audit_project.py <project-root> --mode strict
 ```
 
-From another working directory use `python <this-skill-dir>/scripts/audit_project.py ...`. The auditor never executes project commands or edits source/config/contract/product files. It writes `premium-audit.json` by default (or the declared `--output <path>`); pass `--no-write` for stdout-only inspection. `--config <path>` selects a non-default manifest.
+From another working directory use `python <this-skill-dir>/scripts/audit_project.py ...`. The auditor never executes project commands or edits source/config/contract/product files. It writes `ultra-audit.json` by default (or the declared `--output <path>`); pass `--no-write` for stdout-only inspection. `--config <path>` selects a non-default manifest.
 
 - Exit `0`: clean strict audit, or report-mode findings recorded successfully.
 - Exit `1`: strict contract violations.

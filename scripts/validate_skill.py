@@ -19,18 +19,18 @@ CLAUDE_PACKAGE_SKILL = (
     / "packaging"
     / "claude"
     / "plugins"
-    / "frontend-design-premium"
+    / "frontend-design-ultra"
     / "skills"
-    / "frontend-design-premium"
+    / "frontend-design-ultra"
 )
 CURSOR_PACKAGE_ROOT = (
     ROOT
     / "packaging"
     / "cursor"
     / "plugins"
-    / "frontend-design-premium"
+    / "frontend-design-ultra"
 )
-CURSOR_PACKAGE_SKILL = CURSOR_PACKAGE_ROOT / "skills" / "frontend-design-premium"
+CURSOR_PACKAGE_SKILL = CURSOR_PACKAGE_ROOT / "skills" / "frontend-design-ultra"
 PACKAGE_TEXT_SUFFIXES = {".json", ".md", ".py", ".txt", ".yaml", ".yml"}
 
 
@@ -220,14 +220,14 @@ def main() -> int:
         / "packaging"
         / "codex"
         / "plugins"
-        / "frontend-design-premium"
+        / "frontend-design-ultra"
         / ".codex-plugin"
         / "plugin.json",
         ROOT
         / "packaging"
         / "claude"
         / "plugins"
-        / "frontend-design-premium"
+        / "frontend-design-ultra"
         / ".claude-plugin"
         / "plugin.json",
         CURSOR_PACKAGE_ROOT / "plugin.json",

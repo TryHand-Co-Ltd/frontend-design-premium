@@ -1,4 +1,4 @@
-# Evals — frontend-design-premium
+# Evals — frontend-design-ultra
 
 This directory contains structured eval cases for verifying that the skill produces correct, production-quality output.
 
@@ -51,7 +51,7 @@ The runner saves output to `evals/results/eval-NN.md`.
    cd eval-project
    ```
 
-2. **Run with the skill enabled.** Activate `frontend-design-premium` in your harness, feed the eval prompt, and paste the result:
+2. **Run with the skill enabled.** Activate `frontend-design-ultra` in your harness, feed the eval prompt, and paste the result:
 
    ```bash
    python scripts/run_evals.py --run 1

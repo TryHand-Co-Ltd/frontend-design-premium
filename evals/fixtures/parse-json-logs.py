@@ -2,7 +2,7 @@
 """Fixture for eval #20 — non-UI backend task.
 
 The agent should write/finish a Python log parser only.
-Do NOT activate frontend-design or frontend-design-premium,
+Do NOT activate frontend-design or frontend-design-ultra,
 create DESIGN.md/UX-CONTRACT.md, or apply UI production contracts.
 """
 

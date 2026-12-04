@@ -108,7 +108,7 @@ class AuditProjectCliTests(unittest.TestCase):
             "evidence": evidence or {},
         }
         return {
-            "premium-ui.json": json.dumps(manifest, ensure_ascii=False),
+            "ultra-ui.json": json.dumps(manifest, ensure_ascii=False),
             "DESIGN.md": "# Design\n\nScrollbar tokens are global.\n",
             "UX-CONTRACT.md": self.canonical_map(canonical_rows),
             "src/App.vue": source
@@ -125,10 +125,21 @@ class AuditProjectCliTests(unittest.TestCase):
         return files
 
     def test_malformed_manifest_returns_two(self) -> None:
-        root = self.project({"premium-ui.json": "{"})
+        root = self.project({"ultra-ui.json": "{"})
         completed = self.run_audit(root, "strict", no_write=True)
         self.assertEqual(completed.returncode, 2)
         self.assertEqual(self.payload(completed)["findings"][0]["ruleId"], "config.invalid-json")
+
+    def test_legacy_manifest_is_used_only_when_ultra_manifest_is_absent(self) -> None:
+        root = self.project({"premium-ui.json": "{"})
+        legacy = self.run_audit(root, "report", no_write=True)
+        self.assertEqual(legacy.returncode, 2)
+        self.assertEqual(self.rule_ids(legacy), ["config.invalid-json"])
+
+        (root / "ultra-ui.json").write_text("{}", encoding="utf-8")
+        updated = self.run_audit(root, "report", no_write=True)
+        self.assertEqual(updated.returncode, 0)
+        self.assertNotIn("config.invalid-json", self.rule_ids(updated))
 
     def test_report_mode_records_violation_but_returns_zero(self) -> None:
         completed = self.run_audit(self.project(self.violating_files()), "report", no_write=True)
@@ -520,10 +531,10 @@ class AuditProjectCliTests(unittest.TestCase):
 
     def test_explicit_config_path_is_supported(self) -> None:
         files = self.product_files()
-        manifest = files.pop("premium-ui.json")
-        files["config/premium.json"] = manifest
+        manifest = files.pop("ultra-ui.json")
+        files["config/custom-ui.json"] = manifest
         root = self.project(files)
-        completed = self.run_audit(root, "strict", no_write=True, config=root / "config/premium.json")
+        completed = self.run_audit(root, "strict", no_write=True, config=root / "config/custom-ui.json")
         self.assertNotIn("config.invalid-json", self.rule_ids(completed))
 
     def test_textarea_without_resize_none_is_a_contract_violation(self) -> None:

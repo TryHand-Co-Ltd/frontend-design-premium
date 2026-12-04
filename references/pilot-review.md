@@ -3,7 +3,7 @@
 This policy is the semantic review contract for Pilot pull requests that touch
 `apps/web/**`, project-root `DESIGN.md`, or project-root `UX-CONTRACT.md`.
 Reviewers must load the pinned upstream `frontend-design` snapshot and the
-pinned `frontend-design-premium` snapshot shipped by the Pilot before reviewing
+pinned `frontend-design-ultra` snapshot shipped by the Pilot before reviewing
 the complete pull-request diff.
 
 ## Finding levels
@@ -14,7 +14,7 @@ the complete pull-request diff.
   responsive failure, or a material violation of the maintained design or UX
   contract.
 - **P2 — defect:** clear inconsistency, missing interaction state, usability or
-  accessibility defect, or an objective premium-skill violation in changed
+  accessibility defect, or an objective Ultra skill violation in changed
   code.
 - **P3 — suggestion:** subjective polish or taste improvement whose absence
   does not make the workflow incorrect.
@@ -32,7 +32,7 @@ subjective taste disagreements into blocking findings.
    `UX-CONTRACT.md` before judging intent.
 3. Review the full diff and the affected user workflow, not isolated styling
    lines. Check security and permission boundaries before visual polish.
-4. Apply the premium verification checklist, including keyboard, touch,
+4. Apply the Ultra verification checklist, including keyboard, touch,
    narrow viewport, localization, loading, empty, error, success, and recovery
    states where applicable.
 5. Report only actionable findings introduced or exposed by the change. Mark a
